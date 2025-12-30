@@ -1,0 +1,17 @@
+{
+  "name": "codex",
+  "command": "codex",
+  "additional_args": [
+    "--json",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "--enable",
+    "web_search_request"
+  ],
+  "env": {},
+  "roles": {
+    "default": {
+      "prompt_path": "systemprompts/clink/default.txt",
+      "role_args": []
+    }
+  }
+}

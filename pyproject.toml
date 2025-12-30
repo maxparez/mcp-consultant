@@ -1,0 +1,33 @@
+[project]
+name = "mcp-consultant"
+version = "1.0.0"
+description = "Simplified PAL MCP Server for uctoteka (Gemini + OpenAI)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "mcp>=1.0.0",
+    "google-genai>=1.19.0",
+    "openai>=1.55.2",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+mcp-consultant = "server:run"
+
+[tool.setuptools.packages.find]
+include = ["tools*", "providers*", "systemprompts*", "utils*", "conf*", "clink*"]
+
+[tool.setuptools]
+py-modules = ["server", "config"]
+
+[tool.setuptools.package-data]
+"*" = [
+    "conf/*.json",
+    "conf/cli_clients/*.json",
+    "systemprompts/clink/*.txt",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
